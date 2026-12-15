@@ -1,0 +1,305 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{iccv}
+\usepackage{times}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[breaklinks=true,bookmarks=false]{hyperref}
+
+\graphicspath{{figures/}}
+\definecolor{meshc}{HTML}{eb6834}
+\definecolor{keepc}{HTML}{1baf7a}
+\newcommand{\px}{\,px}
+
+\iccvfinalcopy
+\def\httilde{\mbox{\tt\raisebox{-.5ex}{\symbol{126}}}}
+\ificcvfinal\pagestyle{empty}\fi
+
+\begin{document}
+
+\title{Holding a Live Photo Still:\\Track-Fitted Homographies, a Gated Local Mesh, and 3D Ground Truth}
+
+\author{Parthiv Nair\\
+CS\,283, Harvard University}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+A Live Photo is a short handheld video. Playing it back from a fixed viewpoint requires every frame be registered to one reference frame with accuracy under a pixel. I implement the virtual-tripod case of Grundmann \etal's video stabilization in which one camera uses a similarity or a homography per frame. This is fitted to persistent Lucas--Kanade point tracks, with the model family chosen by cross-validation. I evaluate it on 30 real handheld TUM RGB-D windows using depth and refined camera poses, and on synthetic shake with an exactly known camera. Under synthetic shake, the camera is accurate to 0.06--0.24\px\ and picks the right model on all 18 windows with enough tracks. On real scenes with little parallax, it has a median 95th-percentile error of 0.63\px, against 0.78 for SIFT + MAGSAC and 0.79 for SuperPoint + LightGlue, while running about 75$\times$ faster than LightGlue. Under strong parallax, all the global models I tested exceed one pixel of error. As an extension, I add a dense-flow mesh behind a gate that accepts the mesh only when held-out rigid tracks confirm it. On held-out test sequences with strong parallax, it cuts the median error from 7.82 to 1.79\px, and it never switches on, or makes any window worse, at low parallax.
+\end{abstract}
+
+\section{Introduction}
+Phones record a Live Photo as a short handheld clip (on my phone, 2.7\,s and 46 frames). Two effects people want from such a clip are fixed-view playback, where the background stays perfectly still while things in the scene move, and a long-exposure average (Fig.~\ref{fig:teaser}). Both require the same thing. Every frame $I_t$ should be mapped onto a reference frame $I_r$ (I use the middle frame), accurately enough that the background does not move at all. My target is sub-pixel registration error.
+
+\begin{figure}[b]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{ccc}
+\includegraphics[width=0.32\columnwidth]{lp_frame.jpg} &
+\includegraphics[width=0.32\columnwidth]{lp_raw_mean.jpg} &
+\includegraphics[width=0.32\columnwidth]{lp_fixed_mean.jpg}\\
+\footnotesize one frame & \footnotesize average, as captured & \footnotesize average, registered
+\end{tabular}
+\caption{A night Live Photo (46 frames, $1440\times1920$). Averaging all frames as captured smears the scene with hand shake. After registering every frame to the middle one (Sec.~\ref{sec:global}), the building edges are clearer than in the raw average.}
+\label{fig:teaser}
+\end{figure}
+
+This is a special case of video stabilization. A stabilizer estimates the camera's motion and replaces its shaky path with a smooth one. Holding a Live Photo still is the case where the smooth path is constant, called a virtual tripod. Grundmann \etal~\cite{grundmann2011} showed that a path made of constant, linear and parabolic segments, found by $L_1$ optimization over 2D per-frame motion models, looks like footage from a professional camera operator. They also show that constant segments (a static camera) arise naturally. I implement that constant-path case, tuned for exact alignment rather than smoothness.
+
+One homography per frame is exact when the camera only rotates, or when the scene is a plane. A handheld phone also translates, so near and far objects shift by different amounts. This parallax cannot be removed by any single homography. A local warp, which moves each image region separately, can follow parallax, but it can also add error where there is none. My question is therefore surrounding how accurate the global camera is, and when the registration needs to go local.
+
+My Live Photo has no recorded camera trajectory, so I use it for a visual comparison and measure registration error on clips with known or estimated camera motion. Accordingly, I worked on:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item An implementation of the global stage (Sec.~\ref{sec:global}): persistent Lucas--Kanade (LK) tracks, a cross-validated choice between similarity and homography, and a per-frame fit.
+\item Two kinds of ground truth (Sec.~\ref{sec:eval}): synthetic shake with an exact camera, and a grid of correspondences from TUM RGB-D depth and poses~\cite{sturm2012}, with the windows split into development and test sequences.
+\item Comparisons with SIFT, ORB and SuperPoint + LightGlue homographies, by parallax level (Sec.~\ref{sec:results}).
+\item An extension (Sec.~\ref{sec:local}): a MeshFlow-style dense-flow mesh~\cite{liu2016meshflow} behind a gate that uses held-out rigid tracks to decide when to switch it on.
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+\textbf{2D video stabilization.} Early stabilizers estimated a 2D motion model between consecutive frames and low-pass filtered the accumulated path; Matsushita \etal~\cite{matsushita2006} added motion inpainting to fill the missing borders. Low-pass filtering only damps shake and it doesn't produce a static camera or respect a crop window. Grundmann \etal~\cite{grundmann2011} recast path planning as a linear program. Minimizing the $L_1$ norms of the path's first three derivatives yields piecewise constant, linear and parabolic motion and a constraint keeps the crop window inside every frame. They use the Kanade--Lucas--Tomasi (KLT) tracker to follow corners across frames. For each corner, it uses Lucas--Kanade to find the shift that best aligns the surrounding image patch. Then, they fit a 2D motion model to the tracks after rejecting outliers. A single global transform cannot account for different motions at different depths.
+
+\textbf{3D and local methods.} Liu \etal~\cite{liu2009} reconstructed the scene with structure from motion and used content-preserving warps to render a new 3D camera path, which handles parallax but depends on reconstruction, which is fragile on casual video. Bundled camera paths~\cite{liu2013bundled} replaced the single homography with one per cell of a mesh; SteadyFlow~\cite{liu2014steadyflow} and MeshFlow~\cite{liu2016meshflow} smoothed dense or sparse motion on a mesh of vertices. My extension tests when the extra freedom of a local warp helps.
+
+\textbf{Correspondences and robust fitting.} The global stage builds on Lucas--Kanade tracking~\cite{lucas1981}, Shi--Tomasi corners~\cite{shi1994}, the forward--backward consistency check~\cite{kalal2010}, RANSAC~\cite{fischler1981} and the DLT homography~\cite{hartley2004}. To choose between motion models of different complexity, I use held-out cross-validation rather than an information criterion. Baselines use SIFT~\cite{lowe2004}, ORB~\cite{rublee2011} and the learned SuperPoint~\cite{detone2018} + LightGlue~\cite{lindenberger2023} matcher, each with MAGSAC++~\cite{barath2020}. The mesh uses DIS optical flow~\cite{kroeger2016}.
+
+\textbf{Burst alignment.} HDR+~\cite{hasinoff2016} aligns burst frames with a coarse-to-fine search for one translation per tile and hides residual misalignment in a robust merge. In fixed-view playback, residual motion remains visible because each frame is shown separately.
+
+\section{Method}
+\label{sec:method}
+For each frame $t$ the output is a $3\times3$ matrix $M_t$ that maps pixels of $I_t$ onto the reference frame $I_r$ ($r$ is the middle frame). When we render, we sample $I_t$ at $M_t^{-1}(p)$ for every reference pixel $p$. Tracking thresholds are defined at a 640\px\ long edge, so ``1\px'' means the same for a $640\times480$ TUM frame and a $1920\times1440$ Live Photo. Figure~\ref{fig:pipeline} shows the steps.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  lab/.style={font=\footnotesize\bfseries,align=center,anchor=north},
+  sub/.style={font=\scriptsize,align=center,anchor=north,text width=2.98cm},
+  arr/.style={-{Latex[length=2.2mm]},thick,draw=black!60}]
+\def\W{2.98cm}
+\node (in) at (0,0) {\begin{tikzpicture}
+  \node at (0.24,0.24) {\includegraphics[width=2.6cm]{pipe_in_0.jpg}};
+  \node at (0.12,0.12) {\includegraphics[width=2.6cm]{pipe_in_8.jpg}};
+  \node at (0,0) {\includegraphics[width=2.6cm]{pipe_in_16.jpg}};
+\end{tikzpicture}};
+\node[right=0.30cm of in] (tr) {\includegraphics[width=\W]{pipe_tracks.jpg}};
+\node[right=0.30cm of tr] (gl) {\includegraphics[width=\W]{pipe_global.jpg}};
+\node[right=0.30cm of gl] (me) {\includegraphics[width=\W]{pipe_mesh.png}};
+\node[right=0.30cm of me] (ou) {\includegraphics[width=\W]{pipe_out.jpg}};
+\foreach \a/\b in {in/tr,tr/gl,gl/me,me/ou} \draw[arr] (\a.east) -- (\b.west);
+\node[lab] at ([yshift=-1mm]in.south) {1. Input clip};
+\node[sub] at ([yshift=-4.6mm]in.south) {32 frames; reference = middle frame};
+\node[lab] at ([yshift=-1mm]tr.south) {2. Point tracks};
+\node[sub] at ([yshift=-4.6mm]tr.south) {LK tracks: {\color{keepc}$\bullet$} persistent (106), {\color{meshc}$\bullet$} other};
+\node[lab] at ([yshift=-1mm]gl.south) {3. Global camera};
+\node[sub] at ([yshift=-4.6mm]gl.south) {homography fitted to the persistent tracks};
+\node[lab] at ([yshift=-1mm]me.south) {4. Gate + mesh};
+\node[sub] at ([yshift=-4.6mm]me.south) {flow mesh (arrows $\times$4), kept because held-out tracks confirm it};
+\node[lab] at ([yshift=-1mm]ou.south) {5. Fixed-view output};
+\node[sub] at ([yshift=-4.6mm]ou.south) {frame 0 rendered in the reference view};
+\end{tikzpicture}
+\vspace{-1mm}
+\caption{The pipeline on a TUM test window with strong parallax (the desk scene). The global camera aligns the floor more closely than the plant, chair and desk. The gate opens and the mesh reduces the remaining error. Window p95 error: global 4.59\px, with mesh 1.34\px.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Global stage: the virtual tripod}
+\label{sec:global}
+\textbf{From Grundmann \etal to a tripod.} Grundmann \etal map frame $t$ to frame $t-1$ with $F_t$ and accumulate the camera path $C_t = F_1 F_2 \cdots F_t$. They choose a crop transform $B_t$ to smooth the path $P_t = C_t B_t$. For a tripod fixed at the reference view, $P_t = C_r$, so $B_t = C_t^{-1} C_r$ maps reference pixels into frame $t$. My warp maps frame $t$ back to the reference, so $M_t = B_t^{-1} = C_r^{-1} C_t$. I fit $M_t$ directly from tracks that span the clip to avoid the drift that accumulates when chaining frame-to-frame estimates.
+
+\textbf{Tracks.} Up to 256 Shi--Tomasi corners~\cite{shi1994} are detected in $I_r$, taken round-robin from an $8\times6$ grid of cells so that they spread over the image and give the fit leverage. Each corner is tracked outward from $r$ in both directions with pyramidal LK~\cite{lucas1981}. Frame $t$ is reached both directly from $I_r$ and from the neighbouring frame, which survives larger motion. A position is accepted only if (i) tracking back to the origin returns within 0.8\px\ (the forward--backward check~\cite{kalal2010}, which catches drift and occlusion), and (ii) the patch there still matches the reference template with normalized cross-correlation $\ge 0.8$, which catches jumps onto other texture.
+
+\textbf{Persistent tracks.} A track on a moving object, or at a depth far from the dominant background, is not explained by the background's motion. I keep only persistent tracks: complete tracks that are 1\px\ RANSAC~\cite{fischler1981} homography inliers to the reference in at least 75\% of frames. With fewer than 50 persistent tracks the evidence is too thin, and the camera falls back to ORB matching to the reference (3\px\ RANSAC and a frame whose fit fails keeps its neighbour's camera).
+
+\textbf{Similarity or homography?} A homography (8 degrees of freedom) is exact for a rotating camera. However, with few or poorly spread tracks it can overfit noise, compared to a similarity (4 degrees of freedom: rotation, scale, translation), which is stable. I use held-out error to check whether the extra degrees of freedom improve the fit on other points. For each frame, I take the homography-RANSAC inliers, sort them spatially, and split them into two interleaved halves $A$ and $B$. Each model is fitted by least squares on one half and scored by the median transfer error on the other. Finally, this is also tested with the halves swapped:
+\begin{equation}
+\begin{split}
+e_{\text{model}} = \operatorname*{median}_t \tfrac{1}{2}\Big(&\operatorname*{med}_{i\in B}\|\hat M^{A}_t(x_{t,i}) - x_{r,i}\|\\
+{}+{} &\operatorname*{med}_{i\in A}\|\hat M^{B}_t(x_{t,i}) - x_{r,i}\|\Big),
+\end{split}
+\end{equation}
+where $\hat M^{A}_t$ is the model fitted on half $A$. The clip uses the homography if $e_{\text{hom}} \le 0.8\,e_{\text{sim}}$. The least-squares similarity has a closed form: treating points as complex numbers, $(x_r - \bar x_r) = s\,(x_t - \bar x_t)$ with one complex $s = \text{scale}\cdot e^{i\theta}$, so $s = \sum \overline{z_t}\,z_r / \sum |z_t|^2$.
+
+\textbf{Per-frame camera.} Each $M_t$ is fitted to the persistent tracks with RANSAC at 1\px, then refitted by least squares (DLT~\cite{hartley2004}, or the closed form above) on all inliers, because RANSAC's minimal-sample model is noisier than a fit to every good track. A fit with fewer than 12 inliers or an implausible area scale falls back to ORB for that frame.
+
+\subsection{Extension: a gated local mesh}
+\label{sec:local}
+\textbf{The mesh.} Following MeshFlow~\cite{liu2016meshflow} and SteadyFlow~\cite{liu2014steadyflow}, the source position of reference pixel $p$ becomes
+\begin{equation}
+m_t(p) = M_t^{-1}(p) + \Delta_t(p),
+\end{equation}
+where $\Delta_t$ interpolates displacements $\delta_{t,k}$ on the vertices of a grid with 16 cells along the long edge. They are fitted to what the global camera leaves unexplained in dense DIS optical flow~\cite{kroeger2016}, $f_j$, from $I_r$ to $I_t$, sampled every 8\px\ where the flow is forward--backward consistent to 1\px:
+\begin{equation}
+\begin{split}
+\min_{\delta}\ &\sum_j w_j \big\|\Delta_t(p_j) - (p_j + f_j - M_t^{-1}(p_j))\big\|^2\\
+&+ \alpha\sum_{(k,l)\in\mathcal{E}}\|\delta_k - \delta_l\|^2 .
+\end{split}
+\end{equation}
+The second term is a membrane prior over neighbouring vertices ($\alpha = 0.3$), and the weights $w_j$ come from four rounds of Cauchy reweighting at 1\px, so moving objects and flow errors count less. Each round is a small linear solve.
+
+\textbf{When to switch it on.} The mesh can correct parallax but can also fit flow noise. Flow cannot tell the two apart by itself, so the gate checks the mesh against rigid LK tracks that the mesh never saw. A rigid point off the dominant plane leaves a residual after the plane's homography that points along the line through the epipole, with a length set by its own depth offset~\cite{hartley2004}. To first order, the residual of track $i$ in frame $t$ is
+\begin{equation}
+e_{t,i} = \gamma_i\,(u_t - w_t\, q_i),
+\end{equation}
+with one scalar $\gamma_i$ per track (its relative depth), and $u_t$, $w_t$ per frame (the epipole is at $u_t/w_t$), where $q_i$ is the track's normalized position. Independently moving points can violate this model. I fit it by robust alternating least squares and keep tracks visible in $\ge$75\% of frames whose fit RMS is $\le$0.5\px. The mesh is used for a clip only when all three conditions hold.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\item (a) At least 30 such rigid tracks exist.
+\item (b) Their global-camera residual has a 90th percentile $\ge$1\px\ (strong parallax).
+\item (c) The mesh, fitted from flow alone, reduces that 90th percentile by $\ge$0.25\px\ and to $\le$0.8$\times$ its global value.
+\end{itemize}
+Condition (c) makes the tracks a held-out test of the mesh. These thresholds were chosen on the development sequences only (Sec.~\ref{sec:eval}).
+
+\subsection{Implementation}
+Everything is written in Python with NumPy and OpenCV, which supplies the LK, RANSAC, DLT, optical-flow and warping primitives. The code is split into the global stage, the mesh, the baselines, the ground truth, and the experiments. The code and data are available at \href{https://github.com/parthiv-nair/cs283-live-photo}{\textcolor{blue!55!black}{\small\texttt{github.com/parthiv-nair/cs283-live-photo}}}. The README gives the commands to rerun the experiments and generate the figures. On one CPU thread, the median runtime of the global stage was 0.45\,s over the 16 low-parallax clips (32 frames each, $640\times480$).
+
+\section{Evaluation}
+\label{sec:eval}
+\textbf{Synthetic shake.} Six static LASIESTA clips~\cite{cuevas2016} and four CDnet clips~\cite{wang2014cdnet} get a known random camera motion: a smooth sum of sinusoids in translation (about 12\px) and rotation (1.2$^\circ$) at 640\px\ (a similarity, seed 61), plus, for seed 89, a perspective term with coefficients bounded by $0.04/L$ (a homography), where $L$ is the long edge in pixels. For CDnet, I compose the shake with the known transforms in the prepared clips. I measure error in the reference frame on an 8\px\ grid of points that stay in frame and on the labeled background throughout the clip.
+
+\textbf{3D truth from TUM RGB-D.} Real handheld motion has no exact camera and parallax depends on depth. TUM RGB-D~\cite{sturm2012} records a depth image per frame and a motion-capture pose. For a 32-frame window (about 1\,s, similar to a Live Photo), an 8\px\ grid of reference pixels is back-projected with the reference depth (only where the depth is locally flat, to avoid edges). Each frame's pose relative to the reference is estimated by PnP on LK tracks with known depth, started from the motion-capture pose. Each grid point is then projected into every frame. I score a point only if it lands inside the image, agrees with that frame's depth and lies within 2\px\ of the dense optical flow prediction. A window is valid only if PnP is reliable in every frame (at least 30 inliers, at least 50\% inliers, median error $\le$0.6\px) and at least 30\% of the grid is scored in every frame.
+
+\textbf{Metric and parallax.} On TUM, I report the 95th percentile (p95) of $\|m_t(p) - x_t^{\text{true}}(p)\|$ over all scored points and frames. I measure parallax by the p95 error of an oracle homography fitted by least squares to the 3D projections in each frame. Finally, I fit and score the oracle on all in-frame points that pass the depth check. Method scores also require agreement with optical flow to within 2\px. A method can beat the oracle because the masks differ and least squares does not minimize p95. Parallax is below 1\px\ in 16 windows (low) and at least 1\px\ in 14 (strong).
+
+\textbf{Data split.} All 30 valid windows from 7 TUM sequences are used, split by sequence. The development set is three sequences in which the camera mainly translates, mainly rotates, or translates in front of a seated person (21 windows). The test set is four other scenes: an office desk, a long sweep around an office, and a textured structure filmed from near and from far (9 windows). \texttt{splits.json} lists the starting frames by sequence. The global stage was tuned only on synthetic shake, and the baselines are untuned, so both splits are fair for them. The gate's thresholds were chosen on the development sequences, and the test sequences were first scored after they were fixed.
+
+\textbf{Baselines.} SIFT~\cite{lowe2004} (4000 features, ratio 0.75), ORB~\cite{rublee2011} (3500 features, ratio 0.8) and SuperPoint + LightGlue~\cite{detone2018,lindenberger2023} (pretrained, 1024 keypoints) match each frame to the reference, and a homography is fitted with MAGSAC++~\cite{barath2020} at 1\px. For the mesh I also report it always on (no gate) and the best possible switch, the better of the global camera with and without the mesh on each window, an upper bound for any gate.
+
+\section{Results}
+\label{sec:results}
+Grundmann \etal~\cite{grundmann2011} show examples of stabilized videos. The closest reproduction of their result is therefore qualitative: the constant-path (tripod) case holds real handheld footage still (Fig.~\ref{fig:teaser}). The experiments below measure registration error directly.
+
+\textbf{Synthetic shake with enough tracks gives sub-pixel error} \mbox{(Table~\ref{tab:synthetic})}. With known camera motion, the track-fitted camera reaches 0.06--0.24\px\ on all 18 windows with enough tracks, against 0.10--1.54\px\ for SIFT, and it chooses the right model on every one, including the 9 projective windows. The one failure shows why the tracks matter. On the projective pedestrians window only 17 tracks persist over 91 frames, so the ORB fallback runs and makes the same cross-validated choice from ORB matches. It picks a similarity for this projective motion, leaving 1.47\px\ of error.
+
+\suppressfloats[t]
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Synthetic shake with an exact camera (20 windows): p95 error (px), range over windows. ``Tracks'' windows have $\ge$50 persistent tracks; the two pedestrians windows (21 and 17) use the ORB fallback. ``Model'': right model chosen.}
+\label{tab:synthetic}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Truth & Route (n) & Model & Ours & SIFT & ORB\\
+\midrule
+similarity & tracks (9) & 9/9 & \textbf{0.06--0.10} & 0.10--1.51 & 0.32--2.75\\
+homography & tracks (9) & 9/9 & \textbf{0.06--0.24} & 0.11--1.54 & 0.32--2.74\\
+similarity & ORB (1) & 1/1 & 0.22 & 0.50 & 0.55\\
+homography & ORB (1) & 0/1 & 1.47 & 0.42 & 0.46\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Experiment 1: low parallax, the track-fitted camera is the most accurate} (Table~\ref{tab:main}, Fig.~\ref{fig:methods}). Below 1\px\ of parallax its median error is 0.63\px, 0.10\px\ above the oracle, against 0.78 for SIFT and 0.81 for ORB. Per window, it is at least 10\% better than SIFT on 7 of 16 windows and within 10\% on the other 9, never worse. Figure~\ref{fig:errmap} shows the frame with the largest p95 advantage over SIFT in one window. SIFT's error grows towards the bottom of the image, consistent with a small error in the perspective term, while the track-fitted camera stays below 0.5\px\ almost everywhere.
+
+\suppressfloats[t]
+\begin{table}[htbp]
+\centering\small
+\caption{TUM RGB-D, 30 windows: median p95 error (px) by parallax, and mean over all windows. LightGlue was run on low-parallax windows only (Experiment~2).}
+\label{tab:main}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & low (16) & strong (14) & mean\\
+\midrule
+Oracle homography & 0.53 & 3.60 & --\\
+\midrule
+ORB + MAGSAC & 0.81 & 3.74 & 2.37\\
+SIFT + MAGSAC & 0.78 & 3.81 & 2.44\\
+SuperPoint + LightGlue & 0.79 & -- & --\\
+\textbf{Ours: track-fitted camera} & \textbf{0.63} & 5.07 & 3.03\\
+\midrule
+Ours + mesh always on & 0.90 & 1.33 & 1.17\\
+\textbf{Ours + gated mesh} & \textbf{0.63} & 1.78 & 1.56\\
+Best possible switch & 0.63 & 1.33 & 1.07\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{methods.pdf}
+\caption{Median p95 error per method for low-parallax (circles) and strong-parallax (diamonds) windows. The always-on mesh lowers the median error at strong parallax but raises it at low parallax. The gated mesh keeps the low-parallax result and recovers most of the strong-parallax gain.}
+\label{fig:methods}
+\end{figure}
+
+\begin{samepage}
+\textbf{Strong parallax: all tested global models exceed 1\px} (Fig.~\ref{fig:qual}, top). With parallax of 1\px\ or more, the median oracle error is 3.60\px, and the three global methods have medians of 3.7--5.1\px. Here, my global method has the highest median error (5.07 vs.\ 3.81 for SIFT, with 0 wins, 6 ties and 8 losses). One possible explanation is that persistent tracks favor the dominant plane while SIFT matches span several depths. For a Live Photo, exact alignment of the dominant background is arguably the right behaviour, but by this metric it loses.
+\par\end{samepage}
+
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{0.6pt}
+\begin{tabular}{@{}cc@{}}
+\includegraphics[width=0.485\columnwidth]{em_sift.png} & \includegraphics[width=0.485\columnwidth]{em_ours.png}\\
+\footnotesize SIFT + MAGSAC, frame p95 1.04\px & \footnotesize Ours, frame p95 0.39\px
+\end{tabular}
+\includegraphics[width=0.75\columnwidth]{em_colorbar.pdf}
+\caption{Per-point error against 3D truth on a low-parallax window (a mainly rotating camera; frame 31 shown over the reference image). Unscored points are transparent.}
+\label{fig:errmap}
+\end{figure}
+
+\textbf{Experiment 2: SuperPoint + LightGlue.} On the 16 low-parallax windows the learned matcher reaches 0.79\px, about the same as SIFT. The track-fitted camera is better on 8 windows, ties 7 and loses 1, and takes 0.45\,s per 32-frame clip against 34\,s for LightGlue on the same CPU thread, about 75$\times$ faster. This comparison measures registration error for the full pipeline. It does not isolate the effect of the descriptors.
+
+\textbf{Extension: the gated mesh.} An always-on mesh brings strong-parallax windows from 5.07 to 1.33\px\ (about 4$\times$) but adds a median of 0.20\px\ per window at low parallax (0.63 $\to$ 0.90) (Fig.~\ref{fig:mesh}). The gate opened on none of the 16 low-parallax windows and on 8 of the 14 strong ones, and it never made a window worse than the global camera. On the test sequences, whose windows it had never seen, it opened on 5 of 7 strong-parallax windows, and their median error dropped from 7.82 to 1.79\px\ (always-on: 1.54). Over all 30 windows the gated system has a mean error of 1.56\px, against 2.44 for SIFT, 1.17 for the always-on mesh and 1.07 for the best possible switch. Against SIFT it wins 15 windows, ties 11 and loses 4 (test: 5, 2, 2).
+
+The gate missed 6 of the 14 strong-parallax windows. Figure~\ref{fig:qual} (bottom) shows one miss. The rigid tracks had too little residual to trigger the gate despite visible misalignment on the floor and wall. On one other window, of the textured structure from far, too few tracks persist, the global stage falls back to ORB, and the gate has no evidence.
+
+\begin{figure*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}cccc@{}}
+Reference frame & Input frame & $|$warped $-$ reference$|$ & $|$warped $-$ reference$|$\\
+\includegraphics[width=0.241\textwidth]{on_ref.jpg} &
+\includegraphics[width=0.241\textwidth]{on_src.jpg} &
+\includegraphics[width=0.241\textwidth]{on_diff_a.png} &
+\includegraphics[width=0.241\textwidth]{on_diff_b.png}\\[-1pt]
+\multicolumn{2}{c}{Desk (test): strong parallax, gate opens} & SIFT + MAGSAC: 9.12\px & \textbf{Ours + gated mesh: 2.33\px}\\[3pt]
+\includegraphics[width=0.241\textwidth]{miss_ref.jpg} &
+\includegraphics[width=0.241\textwidth]{miss_src.jpg} &
+\includegraphics[width=0.241\textwidth]{miss_diff_a.png} &
+\includegraphics[width=0.241\textwidth]{miss_diff_b.png}\\[-1pt]
+\multicolumn{2}{c}{Textured structure, near (test): gate missed} & Ours (gate off): 20.2\px & Mesh forced on: 1.88\px\\
+\end{tabular}
+\caption{Frame 0 warped to the reference frame (16). Difference images are bright where content is misaligned; grey marks pixels outside the warped frame. Numbers are this frame's p95 error against 3D truth. In the top row, the gated mesh reduces misalignment on the floor and the objects standing on it. The bottom row shows a missed correction. The gate stays shut even though forcing the mesh on reduces the error (window p95 5.76 $\to$ 1.78\px).}
+\label{fig:qual}
+\end{figure*}
+
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{mesh_effect.pdf}
+\caption{Effect of the mesh on each window against its parallax. Below 1\px\ the mesh usually hurts (it helps on 3 of 16 windows) and the gate never opens. Above 1\px\ the gate opens on 8 of 14 windows; the hollow points right of the dashed line are the 6 it missed.}
+\label{fig:mesh}
+\end{figure}
+
+\textbf{The Live Photo.} My own clip (Fig.~\ref{fig:teaser}) is a night scene, much of it dark sky and fog, and only 30 tracks persist over its 46 frames. That is below the minimum of 50, so the ORB fallback registers it. Cross-validation on the ORB matches chose a similarity, and the average of all registered frames is sharp.
+
+\section{Discussion}
+\label{sec:discussion}
+\textbf{Strengths.} The global stage is fast and precise on the low-parallax windows I tested. Fitting directly to the reference avoids the drift of chained estimates, persistence can reject tracks on moving objects without segmentation, and cross-validation picks the model reliably when the tracks are sub-pixel. The gate enabled the mesh on eight windows, and the error fell on all eight.
+
+\textbf{Weaknesses.} The global stage needs texture that persists through the clip; below 50 tracks it relies on an ORB fallback that is clearly worse (1.47\px\ on the projective pedestrians window). Under strong parallax, a fit to one plane can leave large errors at other depths. The gate can miss parallax on untextured surfaces. It misses 6 of 14 strong windows and leaves a gap of 1.56 vs.\ 1.07\px\ to the best possible switch.
+
+\textbf{Critique of the evaluation.} The TUM truth is not independent of the methods. Poses are refined by PnP on the same LK tracker the global stage uses, and scored points must agree with DIS flow, which the mesh uses. Both could favour my methods. The synthetic comparison covers only the global methods (Table~\ref{tab:synthetic}). Its ground truth comes from the known transforms and is independent of LK and DIS. Errors in depth and time synchronization also enter the truth, and since a small pose error looks like a homography, the oracle cannot reveal them, so small differences between methods should not be over-read. The sample is also small and uneven: 14 of the 16 low-parallax windows come from one sequence, with mostly rotational motion, and only 9 windows are in the test split. Finally, p95 summarizes the worst-aligned regions, but it does not measure temporal smoothness, which a viewer also sees.
+
+\textbf{Future work.} I could test whether CoTracker3~\cite{karaev2024} supplies enough tracks in low-texture regions to recover any of the six windows the gate missed. HDR+-style tile alignment~\cite{hasinoff2016} is a different local warp, and scoring it against the same truth would answer whether merge-grade alignment is good enough for display. A gate that tests the mesh per region, rather than per clip, could close more of the gap to the best possible switch.
+
+\section{Conclusion}
+For holding a Live Photo still, the right registration model depends on parallax. I implemented the virtual-tripod case of Grundmann \etal\ as a camera fitted to persistent sub-pixel tracks, and measured p95 errors of 0.06--0.24\px\ on the 18 synthetic windows with enough tracks. On the low-parallax TUM windows, it had a lower median error than SIFT, ORB and SuperPoint + LightGlue, and was much faster than the latter. On the seven held-out strong-parallax windows, the gated mesh reduced median error from 7.82 to 1.79\px. It left all 16 low-parallax windows unchanged.
+
+{\small
+\bibliographystyle{ieee}
+\bibliography{report}
+}
+
+\end{document}

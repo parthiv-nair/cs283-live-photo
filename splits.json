@@ -1,0 +1,143 @@
+{
+ "note": "Split by sequence. Window starts are the 30 TUM windows that pass the truth validity rule (evaluation.tum_truth). Nothing in the global stage (homography.py) or the baselines was tuned on TUM, so experiments 1 and 2 use both splits. The mesh gate's thresholds (mesh.py) were chosen on the dev sequences only; the test sequences were first scored after they were fixed.",
+ "parallax_threshold_px": 1.0,
+ "dev": {
+  "sequences": [
+   "freiburg1_xyz",
+   "freiburg2_rpy",
+   "freiburg3_sitting_xyz"
+  ],
+  "windows": [
+   {
+    "sequence": "freiburg1_xyz",
+    "start": 746
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 20
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 221
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 422
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 623
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 824
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 1026
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 1227
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 1629
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 1830
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 2031
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 2232
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 2434
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 2635
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 2836
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 3037
+   },
+   {
+    "sequence": "freiburg2_rpy",
+    "start": 3238
+   },
+   {
+    "sequence": "freiburg3_sitting_xyz",
+    "start": 20
+   },
+   {
+    "sequence": "freiburg3_sitting_xyz",
+    "start": 837
+   },
+   {
+    "sequence": "freiburg3_sitting_xyz",
+    "start": 912
+   },
+   {
+    "sequence": "freiburg3_sitting_xyz",
+    "start": 1060
+   }
+  ]
+ },
+ "test": {
+  "sequences": [
+   "freiburg2_desk",
+   "freiburg3_long_office_household",
+   "freiburg3_structure_texture_near",
+   "freiburg3_structure_texture_far"
+  ],
+  "windows": [
+   {
+    "sequence": "freiburg2_desk",
+    "start": 1756
+   },
+   {
+    "sequence": "freiburg2_desk",
+    "start": 2913
+   },
+   {
+    "sequence": "freiburg3_long_office_household",
+    "start": 2533
+   },
+   {
+    "sequence": "freiburg3_structure_texture_far",
+    "start": 20
+   },
+   {
+    "sequence": "freiburg3_structure_texture_far",
+    "start": 193
+   },
+   {
+    "sequence": "freiburg3_structure_texture_far",
+    "start": 366
+   },
+   {
+    "sequence": "freiburg3_structure_texture_far",
+    "start": 713
+   },
+   {
+    "sequence": "freiburg3_structure_texture_near",
+    "start": 20
+   },
+   {
+    "sequence": "freiburg3_structure_texture_near",
+    "start": 1047
+   }
+  ]
+ }
+}

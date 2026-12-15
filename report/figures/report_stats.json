@@ -1,0 +1,94 @@
+{
+ "ours": {
+  "median_low": 0.6325825225417732,
+  "median_strong": 5.071583399964381,
+  "mean": 3.031394222366062,
+  "median_test_strong": 7.818985714537221
+ },
+ "ours_mesh": {
+  "median_low": 0.6325825225417732,
+  "median_strong": 1.7775742546400621,
+  "mean": 1.56206447244227,
+  "median_test_strong": 1.7905520453989145
+ },
+ "ours_mesh_always": {
+  "median_low": 0.9022500059807259,
+  "median_strong": 1.333492228867584,
+  "mean": 1.168969869662266,
+  "median_test_strong": 1.5351387930016682
+ },
+ "sift": {
+  "median_low": 0.784830645669617,
+  "median_strong": 3.8110631528051133,
+  "mean": 2.438001201987382,
+  "median_test_strong": 4.562919565312863
+ },
+ "orb": {
+  "median_low": 0.8149961154309371,
+  "median_strong": 3.7385648194135856,
+  "mean": 2.372052941853879,
+  "median_test_strong": 4.73621042538806
+ },
+ "lightglue": {
+  "median_low": 0.7856361027385402,
+  "median_strong": null,
+  "mean": null,
+  "median_test_strong": null
+ },
+ "best_switch": {
+  "median_low": 0.6325825225417732,
+  "median_strong": 1.333492228867584,
+  "mean": 1.0729587003482985,
+  "median_test_strong": 1.5351387930016682
+ },
+ "oracle_H": {
+  "median_low": 0.528349424467661,
+  "median_strong": 3.598907387586812
+ },
+ "ours_vs_sift_low": {
+  "win": 7,
+  "tie": 9,
+  "loss": 0
+ },
+ "ours_vs_sift_strong": {
+  "win": 0,
+  "tie": 6,
+  "loss": 8
+ },
+ "ours_vs_lightglue_low": {
+  "win": 8,
+  "tie": 7,
+  "loss": 1
+ },
+ "gated_vs_sift_all": {
+  "win": 15,
+  "tie": 11,
+  "loss": 4
+ },
+ "gated_vs_sift_test": {
+  "win": 5,
+  "tie": 2,
+  "loss": 2
+ },
+ "mesh_cost_low_median_px": 0.20293096588683418,
+ "gate_on": {
+  "low": 0,
+  "strong": 8,
+  "strong_total": 14,
+  "test_strong": 5,
+  "test_strong_total": 7
+ },
+ "gate_missed": [
+  "freiburg3_sitting_xyz_1060",
+  "freiburg3_sitting_xyz_20",
+  "freiburg2_rpy_2434",
+  "freiburg1_xyz_746",
+  "freiburg3_structure_texture_near_1047",
+  "freiburg3_structure_texture_far_366"
+ ],
+ "gated_worse_than_ours": 0,
+ "seconds_low": {
+  "ours": 0.44757154141552746,
+  "lightglue": 33.93156810407527
+ }
+}

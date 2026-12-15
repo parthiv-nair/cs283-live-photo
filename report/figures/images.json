@@ -1,0 +1,52 @@
+{
+ "livephoto": {
+  "frames": 46,
+  "size": [
+   1440,
+   1920
+  ],
+  "persistent_tracks": 30,
+  "family": "similarity",
+  "route": "orb"
+ },
+ "error_maps": {
+  "window": "freiburg2_rpy_1629",
+  "frame": 31,
+  "frame_p95": {
+   "sift": 1.0381219809983133,
+   "ours": 0.3881396829094028
+  }
+ },
+ "pipeline": {
+  "persistent": 106,
+  "tracks": 256
+ },
+ "on": {
+  "window": "freiburg2_desk_1756",
+  "gate": "strong parallax confirmed",
+  "a": {
+   "name": "SIFT + MAGSAC",
+   "frame_p95": 9.117591446729488,
+   "window_p95": 4.562919565312863
+  },
+  "b": {
+   "name": "ours + gated mesh",
+   "frame_p95": 2.3254055087381786,
+   "window_p95": 1.3398478692817415
+  }
+ },
+ "miss": {
+  "window": "freiburg3_structure_texture_near_1047",
+  "gate": "no strong parallax",
+  "a": {
+   "name": "ours (gate off)",
+   "frame_p95": 20.185770879439264,
+   "window_p95": 5.761110514603749
+  },
+  "b": {
+   "name": "ours + mesh forced on",
+   "frame_p95": 1.8772953196626792,
+   "window_p95": 1.7767716273119354
+  }
+ }
+}

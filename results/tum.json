@@ -1,0 +1,1448 @@
+{
+ "freiburg1_xyz_746": {
+  "window": "freiburg1_xyz_746",
+  "split": "dev",
+  "sequence": "freiburg1_xyz",
+  "start": 746,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 2.581612327670962,
+  "rgb_files": [
+   "rgb/1305031127.047297.png",
+   "rgb/1305031128.079334.png"
+  ],
+  "scored_points": 98069,
+  "ours": {
+   "p95_px": 1.6579982376653988,
+   "max_px": 17.434983669536813,
+   "seconds": 0.44258849998004735,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.6579982376653988,
+   "max_px": 17.434983669536813,
+   "seconds": 0.4515195838175714,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.2016007310200978,
+   "max_px": 12.856677452062632,
+   "seconds": 2.3661411250941455
+  },
+  "sift": {
+   "p95_px": 1.6088240593158463,
+   "max_px": 16.65458340547829,
+   "seconds": 3.702289374778047,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.943141436053199,
+   "max_px": 16.64068192556531,
+   "seconds": 3.6133562501054257,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_20": {
+  "window": "freiburg2_rpy_20",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 20,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.6608961032598647,
+  "rgb_files": [
+   "rgb/1311867719.310475.png",
+   "rgb/1311867720.343065.png"
+  ],
+  "scored_points": 89056,
+  "ours": {
+   "p95_px": 0.8362043483094782,
+   "max_px": 2.7990340545647268,
+   "seconds": 0.45999595802277327,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.8362043483094782,
+   "max_px": 2.7990340545647268,
+   "seconds": 0.4637294998392463,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.048447979867831,
+   "max_px": 3.5322448284230044,
+   "seconds": 2.327485291985795
+  },
+  "sift": {
+   "p95_px": 0.8513831160328067,
+   "max_px": 2.469952624046883,
+   "seconds": 3.1692597919609398,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.1086465367537046,
+   "max_px": 3.272908043247814,
+   "seconds": 3.4008020411711186,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.9222072718118179,
+   "max_px": 2.5191069489836644,
+   "seconds": 39.3169834590517,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_221": {
+  "window": "freiburg2_rpy_221",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 221,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.43606888014089323,
+  "rgb_files": [
+   "rgb/1311867726.009277.png",
+   "rgb/1311867727.045650.png"
+  ],
+  "scored_points": 93051,
+  "ours": {
+   "p95_px": 0.5315217904710885,
+   "max_px": 1.882046240976495,
+   "seconds": 0.4456927499268204,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.5315217904710885,
+   "max_px": 1.882046240976495,
+   "seconds": 0.4641144999768585,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.9178308946250147,
+   "max_px": 3.7233096385595,
+   "seconds": 2.376883832970634
+  },
+  "sift": {
+   "p95_px": 0.8680948705431419,
+   "max_px": 2.326337037285648,
+   "seconds": 1.596530209062621,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.6686535002543281,
+   "max_px": 1.7647547550839697,
+   "seconds": 1.2667767500970513,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.753483839349981,
+   "max_px": 2.300555088154943,
+   "seconds": 32.95808787504211,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_422": {
+  "window": "freiburg2_rpy_422",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 422,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.5355272842953867,
+  "rgb_files": [
+   "rgb/1311867732.709743.png",
+   "rgb/1311867733.745820.png"
+  ],
+  "scored_points": 89338,
+  "ours": {
+   "p95_px": 0.627677962450255,
+   "max_px": 1.7460937998099444,
+   "seconds": 0.448249917011708,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.627677962450255,
+   "max_px": 1.7460937998099444,
+   "seconds": 0.461298834066838,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.8642784615086793,
+   "max_px": 8.359172298600697,
+   "seconds": 2.353168041910976
+  },
+  "sift": {
+   "p95_px": 0.6635712659473896,
+   "max_px": 1.8376679111849488,
+   "seconds": 2.388206999981776,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.9105077610685975,
+   "max_px": 3.0195307734855596,
+   "seconds": 3.2411476250272244,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.787637658261191,
+   "max_px": 2.026899679173387,
+   "seconds": 33.83628575014882,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_623": {
+  "window": "freiburg2_rpy_623",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 623,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.6677612367251549,
+  "rgb_files": [
+   "rgb/1311867739.414069.png",
+   "rgb/1311867740.446127.png"
+  ],
+  "scored_points": 102655,
+  "ours": {
+   "p95_px": 1.0092393761735308,
+   "max_px": 3.2938859354955414,
+   "seconds": 0.4421349170152098,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.0092393761735308,
+   "max_px": 3.2938859354955414,
+   "seconds": 0.4525849998462945,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.2698436072586237,
+   "max_px": 3.422482076234508,
+   "seconds": 2.3624662498477846
+  },
+  "sift": {
+   "p95_px": 1.32436166137526,
+   "max_px": 3.3428194180957904,
+   "seconds": 2.868230165913701,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.2685030186032489,
+   "max_px": 3.1895941360200943,
+   "seconds": 3.2803602919448167,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 1.0002199094690054,
+   "max_px": 2.8104149275420838,
+   "seconds": 32.81570054101758,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_824": {
+  "window": "freiburg2_rpy_824",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 824,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.37876884220256724,
+  "rgb_files": [
+   "rgb/1311867746.114588.png",
+   "rgb/1311867747.147542.png"
+  ],
+  "scored_points": 97846,
+  "ours": {
+   "p95_px": 0.4877025802157653,
+   "max_px": 1.3930418744892143,
+   "seconds": 0.4383135410025716,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.4877025802157653,
+   "max_px": 1.3930418744892143,
+   "seconds": 0.45604720804840326,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.6813208804310809,
+   "max_px": 2.750589072758596,
+   "seconds": 2.353740334045142
+  },
+  "sift": {
+   "p95_px": 0.7311002543972945,
+   "max_px": 2.1764107623976314,
+   "seconds": 1.9858801669906825,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.6104136006372078,
+   "max_px": 1.8355882692507608,
+   "seconds": 2.6845034579746425,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.5981771364831903,
+   "max_px": 1.4969960280330892,
+   "seconds": 34.06946170888841,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_1026": {
+  "window": "freiburg2_rpy_1026",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 1026,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.8806053926836778,
+  "rgb_files": [
+   "rgb/1311867752.851106.png",
+   "rgb/1311867753.883103.png"
+  ],
+  "scored_points": 98093,
+  "ours": {
+   "p95_px": 1.0815736649104608,
+   "max_px": 3.438292721930177,
+   "seconds": 0.44223087513819337,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.0815736649104608,
+   "max_px": 3.438292721930177,
+   "seconds": 0.4533798748161644,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.0234074863097393,
+   "max_px": 3.984792145467921,
+   "seconds": 2.33211816707626
+  },
+  "sift": {
+   "p95_px": 1.3851655501684896,
+   "max_px": 3.5320398615092254,
+   "seconds": 1.9907775002066046,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.2971442038733092,
+   "max_px": 3.9482943508336374,
+   "seconds": 2.955582708120346,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 1.2053972768997825,
+   "max_px": 2.515446192324905,
+   "seconds": 33.698099499801174,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_1227": {
+  "window": "freiburg2_rpy_1227",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 1227,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.5573407043590368,
+  "rgb_files": [
+   "rgb/1311867759.551486.png",
+   "rgb/1311867760.583665.png"
+  ],
+  "scored_points": 65349,
+  "ours": {
+   "p95_px": 0.6305458002477106,
+   "max_px": 2.6747943953703426,
+   "seconds": 0.4287851669359952,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.6305458002477106,
+   "max_px": 2.6747943953703426,
+   "seconds": 0.41720391693525016,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.9020862250976527,
+   "max_px": 3.0427302046587332,
+   "seconds": 2.3537279590964317
+  },
+  "sift": {
+   "p95_px": 0.6320879623000223,
+   "max_px": 2.6185092071922647,
+   "seconds": 3.971359834074974,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.6226058565851204,
+   "max_px": 2.727849541100223,
+   "seconds": 3.387508667074144,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.6800811820322987,
+   "max_px": 2.7233941113618436,
+   "seconds": 33.91823075013235,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_1629": {
+  "window": "freiburg2_rpy_1629",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 1629,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.35438154905424324,
+  "rgb_files": [
+   "rgb/1311867772.952308.png",
+   "rgb/1311867773.988342.png"
+  ],
+  "scored_points": 114411,
+  "ours": {
+   "p95_px": 0.49013117717197263,
+   "max_px": 1.5176461172451536,
+   "seconds": 0.4273350420407951,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.49013117717197263,
+   "max_px": 1.5176461172451536,
+   "seconds": 0.43242037505842745,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.6488382080801756,
+   "max_px": 4.31563696654877,
+   "seconds": 2.3122571248095483
+  },
+  "sift": {
+   "p95_px": 0.729041889515716,
+   "max_px": 2.4192645064677882,
+   "seconds": 2.5480223749764264,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.7982741499376436,
+   "max_px": 2.6365774784030167,
+   "seconds": 3.164287040941417,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.7704187468994492,
+   "max_px": 2.7909301499921626,
+   "seconds": 34.2160696669016,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_1830": {
+  "window": "freiburg2_rpy_1830",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 1830,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.5211715646399353,
+  "rgb_files": [
+   "rgb/1311867779.656679.png",
+   "rgb/1311867780.688790.png"
+  ],
+  "scored_points": 117671,
+  "ours": {
+   "p95_px": 1.253911499334398,
+   "max_px": 5.002493802767127,
+   "seconds": 0.44810858299024403,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.253911499334398,
+   "max_px": 5.002493802767127,
+   "seconds": 0.5705038749147207,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.7660584147939331,
+   "max_px": 2.113274863484919,
+   "seconds": 2.5297379998955876
+  },
+  "sift": {
+   "p95_px": 1.4518769410063959,
+   "max_px": 4.343040425903978,
+   "seconds": 2.356092375004664,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.0735669217626167,
+   "max_px": 3.8103278258331894,
+   "seconds": 2.439862041035667,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.9644491883788543,
+   "max_px": 2.302205116818244,
+   "seconds": 36.55821683281101,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_2031": {
+  "window": "freiburg2_rpy_2031",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 2031,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.496400399471835,
+  "rgb_files": [
+   "rgb/1311867786.357230.png",
+   "rgb/1311867787.389292.png"
+  ],
+  "scored_points": 87287,
+  "ours": {
+   "p95_px": 0.5890914051495632,
+   "max_px": 1.7488575494263965,
+   "seconds": 0.45534575008787215,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.5890914051495632,
+   "max_px": 1.7488575494263965,
+   "seconds": 0.49802820896729827,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.908636015417017,
+   "max_px": 2.966680703824616,
+   "seconds": 2.4906792079564184
+  },
+  "sift": {
+   "p95_px": 0.6092398143559669,
+   "max_px": 1.8970353911467792,
+   "seconds": 3.958985417149961,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.5807837227812984,
+   "max_px": 1.4678900520571179,
+   "seconds": 3.588317166082561,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.671805199356383,
+   "max_px": 1.9935097336726062,
+   "seconds": 40.313260124996305,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_2232": {
+  "window": "freiburg2_rpy_2232",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 2232,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.7689071375468733,
+  "rgb_files": [
+   "rgb/1311867793.057589.png",
+   "rgb/1311867794.089739.png"
+  ],
+  "scored_points": 61488,
+  "ours": {
+   "p95_px": 0.8850971960432217,
+   "max_px": 2.8916580970459758,
+   "seconds": 0.4928145408630371,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.8850971960432217,
+   "max_px": 2.8916580970459758,
+   "seconds": 0.5013518331106752,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.0385386240205023,
+   "max_px": 3.6788272505870587,
+   "seconds": 2.6860914579592645
+  },
+  "sift": {
+   "p95_px": 0.942347344598788,
+   "max_px": 2.7469806436661046,
+   "seconds": 5.416146333096549,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.008798930392169,
+   "max_px": 2.7315497995576794,
+   "seconds": 3.594442625064403,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.9526751528827636,
+   "max_px": 2.938212735179505,
+   "seconds": 33.944905458018184,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_2434": {
+  "window": "freiburg2_rpy_2434",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 2434,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 1.5605763538972444,
+  "rgb_files": [
+   "rgb/1311867799.793960.png",
+   "rgb/1311867800.825909.png"
+  ],
+  "scored_points": 93469,
+  "ours": {
+   "p95_px": 3.017596997353438,
+   "max_px": 5.74264159239223,
+   "seconds": 0.481738958042115,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 3.017596997353438,
+   "max_px": 5.74264159239223,
+   "seconds": 0.4836687908973545,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.9927799117976771,
+   "max_px": 3.3500592442755255,
+   "seconds": 2.426697500050068
+  },
+  "sift": {
+   "p95_px": 2.5528978788413323,
+   "max_px": 5.479946374647771,
+   "seconds": 3.5942865419201553,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 2.9105205976687083,
+   "max_px": 5.3284641262572245,
+   "seconds": 3.183132417034358,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_2635": {
+  "window": "freiburg2_rpy_2635",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 2635,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.6773453912494855,
+  "rgb_files": [
+   "rgb/1311867806.494521.png",
+   "rgb/1311867807.526552.png"
+  ],
+  "scored_points": 89053,
+  "ours": {
+   "p95_px": 0.9962383752713067,
+   "max_px": 3.7829307671724197,
+   "seconds": 0.5237119169905782,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.9962383752713067,
+   "max_px": 3.7829307671724197,
+   "seconds": 0.4757044999860227,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.9423741984181239,
+   "max_px": 3.173246008664256,
+   "seconds": 2.8192635828163475
+  },
+  "sift": {
+   "p95_px": 1.00511534114672,
+   "max_px": 3.297748048922609,
+   "seconds": 3.3208503329660743,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.8317180809242307,
+   "max_px": 2.867946551398984,
+   "seconds": 3.408087708055973,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 1.0643015925924801,
+   "max_px": 3.1368942058692344,
+   "seconds": 33.538012749981135,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_2836": {
+  "window": "freiburg2_rpy_2836",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 2836,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 1.4069739956770582,
+  "rgb_files": [
+   "rgb/1311867813.194856.png",
+   "rgb/1311867814.227125.png"
+  ],
+  "scored_points": 59309,
+  "ours": {
+   "p95_px": 1.6053229591827207,
+   "max_px": 5.618794839000924,
+   "seconds": 0.48276487505063415,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.0955532367832177,
+   "max_px": 2.8796101083332886,
+   "seconds": 2.8339737919159234,
+   "mesh_used": true,
+   "gate": "strong parallax confirmed"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.0955532367832177,
+   "max_px": 2.8796101083332886,
+   "seconds": 2.3559925828594714
+  },
+  "sift": {
+   "p95_px": 1.5926263952489887,
+   "max_px": 6.970521954262502,
+   "seconds": 4.917298917192966,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.5977808376993579,
+   "max_px": 7.04548366911114,
+   "seconds": 3.5024927081540227,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_3037": {
+  "window": "freiburg2_rpy_3037",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 3037,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.7347518379593441,
+  "rgb_files": [
+   "rgb/1311867819.898690.png",
+   "rgb/1311867820.931289.png"
+  ],
+  "scored_points": 70723,
+  "ours": {
+   "p95_px": 0.8015855933285374,
+   "max_px": 3.743913376555446,
+   "seconds": 0.4729282921180129,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.8015855933285374,
+   "max_px": 3.743913376555446,
+   "seconds": 0.4967521249782294,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.8176735110520176,
+   "max_px": 2.9373205116605683,
+   "seconds": 2.5116307081189007
+  },
+  "sift": {
+   "p95_px": 0.8385610369419396,
+   "max_px": 3.454702775604657,
+   "seconds": 4.885546083096415,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.8322315379613054,
+   "max_px": 3.963247892765739,
+   "seconds": 3.477813791949302,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.8354595646301093,
+   "max_px": 4.00335224437225,
+   "seconds": 33.301163790980354,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_rpy_3238": {
+  "window": "freiburg2_rpy_3238",
+  "split": "dev",
+  "sequence": "freiburg2_rpy",
+  "start": 3238,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.27293967574729167,
+  "rgb_files": [
+   "rgb/1311867826.600684.png",
+   "rgb/1311867827.632823.png"
+  ],
+  "scored_points": 87191,
+  "ours": {
+   "p95_px": 0.3443755459151856,
+   "max_px": 1.6305969549321402,
+   "seconds": 0.42557587497867644,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.3443755459151856,
+   "max_px": 1.6305969549321402,
+   "seconds": 0.44424324994906783,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.7242374736060484,
+   "max_px": 2.9295154567053325,
+   "seconds": 2.3393670418299735
+  },
+  "sift": {
+   "p95_px": 0.43440595179805996,
+   "max_px": 1.775630963663207,
+   "seconds": 3.664527750108391,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.3721243648353526,
+   "max_px": 1.6827706640584932,
+   "seconds": 3.376696167048067,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.4832408877472524,
+   "max_px": 2.1403752854523037,
+   "seconds": 33.84063170896843,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_sitting_xyz_20": {
+  "window": "freiburg3_sitting_xyz_20",
+  "split": "dev",
+  "sequence": "freiburg3_sitting_xyz",
+  "start": 20,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 1.4811611373415805,
+  "rgb_files": [
+   "rgb/1341845821.424470.png",
+   "rgb/1341845822.459970.png"
+  ],
+  "scored_points": 62566,
+  "ours": {
+   "p95_px": 2.0869264954801645,
+   "max_px": 6.593519690861054,
+   "seconds": 0.4611684998963028,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 2.0869264954801645,
+   "max_px": 6.593519690861054,
+   "seconds": 0.47016979195177555,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.187223772425885,
+   "max_px": 5.972110802183676,
+   "seconds": 2.4212179579772055
+  },
+  "sift": {
+   "p95_px": 1.7660593842331995,
+   "max_px": 9.584385724908852,
+   "seconds": 8.017789792036638,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.964948206599828,
+   "max_px": 7.130175735140604,
+   "seconds": 3.8255165840964764,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_sitting_xyz_837": {
+  "window": "freiburg3_sitting_xyz_837",
+  "split": "dev",
+  "sequence": "freiburg3_sitting_xyz",
+  "start": 837,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 3.804359867358591,
+  "rgb_files": [
+   "rgb/1341845849.008613.png",
+   "rgb/1341845850.038041.png"
+  ],
+  "scored_points": 73569,
+  "ours": {
+   "p95_px": 5.557177236297192,
+   "max_px": 18.856477562624622,
+   "seconds": 0.4759836250450462,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.7645964638812097,
+   "max_px": 8.738291156396615,
+   "seconds": 2.907529874937609,
+   "mesh_used": true,
+   "gate": "strong parallax confirmed"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.7645964638812097,
+   "max_px": 8.738291156396615,
+   "seconds": 2.74588012509048
+  },
+  "sift": {
+   "p95_px": 5.355451284032281,
+   "max_px": 19.198261847698692,
+   "seconds": 7.766355041880161,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 5.711787079645156,
+   "max_px": 18.9017437769067,
+   "seconds": 4.045996041968465,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_sitting_xyz_912": {
+  "window": "freiburg3_sitting_xyz_912",
+  "split": "dev",
+  "sequence": "freiburg3_sitting_xyz",
+  "start": 912,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 2.378982607948376,
+  "rgb_files": [
+   "rgb/1341845851.546201.png",
+   "rgb/1341845852.585754.png"
+  ],
+  "scored_points": 78681,
+  "ours": {
+   "p95_px": 3.26863427171938,
+   "max_px": 9.089069602544601,
+   "seconds": 0.5215527918189764,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.8028610849257323,
+   "max_px": 5.922029499394234,
+   "seconds": 3.307252291822806,
+   "mesh_used": true,
+   "gate": "strong parallax confirmed"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.8028610849257323,
+   "max_px": 5.922029499394234,
+   "seconds": 3.1137314999941736
+  },
+  "sift": {
+   "p95_px": 2.8896421245216706,
+   "max_px": 8.356796579712277,
+   "seconds": 4.446241499856114,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 2.8137340906531527,
+   "max_px": 6.810572127965205,
+   "seconds": 3.2559109579306096,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_sitting_xyz_1060": {
+  "window": "freiburg3_sitting_xyz_1060",
+  "split": "dev",
+  "sequence": "freiburg3_sitting_xyz",
+  "start": 1060,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 1.1308170969401352,
+  "rgb_files": [
+   "rgb/1341845856.541718.png",
+   "rgb/1341845857.577776.png"
+  ],
+  "scored_points": 75570,
+  "ours": {
+   "p95_px": 1.7208895059537161,
+   "max_px": 4.498285534548351,
+   "seconds": 0.46430270886048675,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.7208895059537161,
+   "max_px": 4.498285534548351,
+   "seconds": 0.45048574986867607,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.2967029072116467,
+   "max_px": 3.3525115075734777,
+   "seconds": 2.4731880000326782
+  },
+  "sift": {
+   "p95_px": 1.8446811369290812,
+   "max_px": 4.948078824667393,
+   "seconds": 5.1018231669440866,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 1.897826779310967,
+   "max_px": 4.972904609396759,
+   "seconds": 3.485051249852404,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_desk_1756": {
+  "window": "freiburg2_desk_1756",
+  "split": "test",
+  "sequence": "freiburg2_desk",
+  "start": 1756,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 3.647016884622222,
+  "rgb_files": [
+   "rgb/1311868222.910730.png",
+   "rgb/1311868223.943036.png"
+  ],
+  "scored_points": 111910,
+  "ours": {
+   "p95_px": 4.58598956363157,
+   "max_px": 15.889400611991695,
+   "seconds": 0.46707270899787545,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.3398478692817415,
+   "max_px": 10.439923297286303,
+   "seconds": 2.886247957823798,
+   "mesh_used": true,
+   "gate": "strong parallax confirmed"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.3398478692817415,
+   "max_px": 10.439923297286303,
+   "seconds": 2.443244667025283
+  },
+  "sift": {
+   "p95_px": 4.562919565312863,
+   "max_px": 14.150938040060051,
+   "seconds": 2.73951099999249,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 4.474920738929163,
+   "max_px": 12.947491227312137,
+   "seconds": 2.9196032090112567,
+   "failed_frames": 0
+  }
+ },
+ "freiburg2_desk_2913": {
+  "window": "freiburg2_desk_2913",
+  "split": "test",
+  "sequence": "freiburg2_desk",
+  "start": 2913,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.3757941722227815,
+  "rgb_files": [
+   "rgb/1311868261.485265.png",
+   "rgb/1311868262.521495.png"
+  ],
+  "scored_points": 107419,
+  "ours": {
+   "p95_px": 0.6250216835052692,
+   "max_px": 1.9045994704921039,
+   "seconds": 0.4470344998408109,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.6250216835052692,
+   "max_px": 1.9045994704921039,
+   "seconds": 0.5158339999616146,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.649003115407999,
+   "max_px": 2.093906680094707,
+   "seconds": 2.5258797919377685
+  },
+  "sift": {
+   "p95_px": 0.671162404822647,
+   "max_px": 1.904891029351943,
+   "seconds": 3.807144458172843,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.6336951117483757,
+   "max_px": 2.07487362910498,
+   "seconds": 3.5501187909394503,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.7836345472158894,
+   "max_px": 1.959598895674551,
+   "seconds": 35.12492629210465,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_long_office_household_2533": {
+  "window": "freiburg3_long_office_household_2533",
+  "split": "test",
+  "sequence": "freiburg3_long_office_household",
+  "start": 2533,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 9.250960464342672,
+  "rgb_files": [
+   "rgb/1341848066.118721.png",
+   "rgb/1341848067.191143.png"
+  ],
+  "scored_points": 92539,
+  "ours": {
+   "p95_px": 9.580247014224375,
+   "max_px": 38.233940805383405,
+   "seconds": 4.195730916922912,
+   "family": "homography",
+   "route": "orb"
+  },
+  "ours_mesh": {
+   "p95_px": 2.5963417415456584,
+   "max_px": 23.30134890299882,
+   "seconds": 2.9332877912092954,
+   "mesh_used": true,
+   "gate": "strong parallax confirmed"
+  },
+  "ours_mesh_always": {
+   "p95_px": 2.5963417415456584,
+   "max_px": 23.30134890299882,
+   "seconds": 2.546841708011925
+  },
+  "sift": {
+   "p95_px": 10.109976490665215,
+   "max_px": 39.203347101591554,
+   "seconds": 2.6493508748244494,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 9.191733357665052,
+   "max_px": 39.36786500233144,
+   "seconds": 3.449427583022043,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_structure_texture_far_20": {
+  "window": "freiburg3_structure_texture_far_20",
+  "split": "test",
+  "sequence": "freiburg3_structure_texture_far",
+  "start": 20,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 3.5507978905514026,
+  "rgb_files": [
+   "rgb/1341839114.329671.png",
+   "rgb/1341839115.369483.png"
+  ],
+  "scored_points": 120334,
+  "ours": {
+   "p95_px": 6.081191245890649,
+   "max_px": 16.059298436668914,
+   "seconds": 0.47432566713541746,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.257000434070935,
+   "max_px": 6.221775178154418,
+   "seconds": 2.9800027499441057,
+   "mesh_used": true,
+   "gate": "strong parallax confirmed"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.257000434070935,
+   "max_px": 6.221775178154418,
+   "seconds": 2.5430760828312486
+  },
+  "sift": {
+   "p95_px": 4.1702726797852945,
+   "max_px": 16.370003520706128,
+   "seconds": 3.1202678750269115,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 4.000872716188476,
+   "max_px": 14.759592303471285,
+   "seconds": 3.4653669588733464,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_structure_texture_far_193": {
+  "window": "freiburg3_structure_texture_far_193",
+  "split": "test",
+  "sequence": "freiburg3_structure_texture_far",
+  "start": 193,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 6.504895513822415,
+  "rgb_files": [
+   "rgb/1341839120.125657.png",
+   "rgb/1341839121.165530.png"
+  ],
+  "scored_points": 115485,
+  "ours": {
+   "p95_px": 17.10325454516751,
+   "max_px": 34.36228588875311,
+   "seconds": 0.5418763339985162,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.3271365884534263,
+   "max_px": 9.078921749011505,
+   "seconds": 2.989621083950624,
+   "mesh_used": true,
+   "gate": "strong parallax confirmed"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.3271365884534263,
+   "max_px": 9.078921749011505,
+   "seconds": 2.494880791986361
+  },
+  "sift": {
+   "p95_px": 9.040718683518877,
+   "max_px": 37.797578478998616,
+   "seconds": 3.512532167136669,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 7.246661116102367,
+   "max_px": 23.741049902137803,
+   "seconds": 3.4826937918551266,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_structure_texture_far_366": {
+  "window": "freiburg3_structure_texture_far_366",
+  "split": "test",
+  "sequence": "freiburg3_structure_texture_far",
+  "start": 366,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 3.8230028754565897,
+  "rgb_files": [
+   "rgb/1341839125.957565.png",
+   "rgb/1341839126.997665.png"
+  ],
+  "scored_points": 113962,
+  "ours": {
+   "p95_px": 7.818985714537221,
+   "max_px": 18.21662186338468,
+   "seconds": 3.9884790419600904,
+   "family": "similarity",
+   "route": "orb"
+  },
+  "ours_mesh": {
+   "p95_px": 7.818985714537221,
+   "max_px": 18.21662186338468,
+   "seconds": 0.5517555829137564,
+   "mesh_used": false,
+   "gate": "too few rigid tracks"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.5351387930016682,
+   "max_px": 6.8047509463438685,
+   "seconds": 2.5868733341339976
+  },
+  "sift": {
+   "p95_px": 3.995669228042236,
+   "max_px": 15.379873050085921,
+   "seconds": 3.768055292079225,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 4.73621042538806,
+   "max_px": 14.881108250090866,
+   "seconds": 4.871435665991157,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_structure_texture_far_713": {
+  "window": "freiburg3_structure_texture_far_713",
+  "split": "test",
+  "sequence": "freiburg3_structure_texture_far",
+  "start": 713,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 5.2153762846603415,
+  "rgb_files": [
+   "rgb/1341839137.660598.png",
+   "rgb/1341839138.700570.png"
+  ],
+  "scored_points": 107234,
+  "ours": {
+   "p95_px": 9.271965125941213,
+   "max_px": 25.87443066054132,
+   "seconds": 0.5148827498778701,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 1.7905520453989145,
+   "max_px": 11.653113559632898,
+   "seconds": 3.0338945421390235,
+   "mesh_used": true,
+   "gate": "strong parallax confirmed"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.7905520453989145,
+   "max_px": 11.653113559632898,
+   "seconds": 2.4818165418691933
+  },
+  "sift": {
+   "p95_px": 6.239132904061963,
+   "max_px": 36.653093481146676,
+   "seconds": 2.5790957079734653,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 5.87943135149517,
+   "max_px": 20.945824166207604,
+   "seconds": 3.8362246670294553,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_structure_texture_near_20": {
+  "window": "freiburg3_structure_texture_near_20",
+  "split": "test",
+  "sequence": "freiburg3_structure_texture_near",
+  "start": 20,
+  "parallax": "low",
+  "window_valid": true,
+  "oracle_H_p95_px": 0.3271951527015696,
+  "rgb_files": [
+   "rgb/1341839328.060669.png",
+   "rgb/1341839329.093651.png"
+  ],
+  "scored_points": 128881,
+  "ours": {
+   "p95_px": 0.6346192448358356,
+   "max_px": 2.200304306660817,
+   "seconds": 0.5831865419168025,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 0.6346192448358356,
+   "max_px": 2.200304306660817,
+   "seconds": 0.6485677079763263,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 0.9024137868637991,
+   "max_px": 3.4659538137660877,
+   "seconds": 3.305686082923785
+  },
+  "sift": {
+   "p95_px": 0.6471917625939816,
+   "max_px": 2.1863087294773775,
+   "seconds": 3.0899701251182705,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 0.6980953014605105,
+   "max_px": 2.250145708079708,
+   "seconds": 3.045858999947086,
+   "failed_frames": 0
+  },
+  "lightglue": {
+   "p95_px": 0.6426961245019204,
+   "max_px": 1.9878435060892232,
+   "seconds": 39.00503879203461,
+   "failed_frames": 0
+  }
+ },
+ "freiburg3_structure_texture_near_1047": {
+  "window": "freiburg3_structure_texture_near_1047",
+  "split": "test",
+  "sequence": "freiburg3_structure_texture_near",
+  "start": 1047,
+  "parallax": "strong",
+  "window_valid": true,
+  "oracle_H_p95_px": 3.7625399805692616,
+  "rgb_files": [
+   "rgb/1341839362.680746.png",
+   "rgb/1341839363.713762.png"
+  ],
+  "scored_points": 77490,
+  "ours": {
+   "p95_px": 5.761110514603749,
+   "max_px": 21.195727865110733,
+   "seconds": 0.4727277080528438,
+   "family": "homography",
+   "route": "tracks"
+  },
+  "ours_mesh": {
+   "p95_px": 5.761110514603749,
+   "max_px": 21.195727865110733,
+   "seconds": 0.5737397081684321,
+   "mesh_used": false,
+   "gate": "no strong parallax"
+  },
+  "ours_mesh_always": {
+   "p95_px": 1.7767716273119354,
+   "max_px": 6.346147996019657,
+   "seconds": 2.3786154999397695
+  },
+  "sift": {
+   "p95_px": 3.626457077567991,
+   "max_px": 18.655357026778553,
+   "seconds": 1.3450731670018286,
+   "failed_frames": 0
+  },
+  "orb": {
+   "p95_px": 3.4762569226386955,
+   "max_px": 20.007506704259207,
+   "seconds": 0.40389120811596513,
+   "failed_frames": 0
+  }
+ }
+}

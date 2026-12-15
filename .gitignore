@@ -1,0 +1,32 @@
+# Include the prepared benchmarks and only the video stream from the Live Photo.
+/data/*
+!/data/tum/
+!/data/synthetic/
+!/data/live_photo/
+/data/live_photo/*
+!/data/live_photo/IMG_2699_video.MOV
+
+# Local Python environments and caches
+.venv/
+venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.DS_Store
+._*
+*.zip
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
